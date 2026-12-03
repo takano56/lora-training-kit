@@ -1,0 +1,38 @@
+# kohya sd-scripts starting config — Illustrious character LoRA, 12GB VRAM.
+# Adapt the paths, dataset numbers and trigger to your project.
+# Full-size: network_dim 32 / network_alpha 16.
+# Lightweight: network_dim 16 / network_alpha 8 (about half the file size).
+
+pretrained_model_name_or_path = "C:/path/to/Illustrious-XL-v0.1.safetensors"
+train_data_dir = "E:/lora_training/<character>/dataset"
+output_dir = "E:/lora_training/<character>/output"
+output_name = "<character>"
+logging_dir = "E:/lora_training/<character>/logs"
+
+resolution = "1024,1024"
+enable_bucket = true
+min_bucket_reso = 512
+max_bucket_reso = 1536
+
+network_module = "networks.lora"
+network_dim = 32
+network_alpha = 16
+
+learning_rate = 1e-4
+text_encoder_lr = 5e-5
+optimizer_type = "adamw8bit"
+lr_scheduler = "cosine"
+lr_warmup_steps = 100
+
+train_batch_size = 2
+gradient_checkpointing = true
+mixed_precision = "bf16"
+cache_latents = true
+cache_text_encoder_outputs = true
+
+max_train_epochs = 8
+save_every_n_epochs = 1
+seed = 42
+
+# Dataset repeats live in the image-folder names (e.g. "10_outfitA") or in
+# a dataset config; size the run to roughly 2,300-2,900 total steps.
